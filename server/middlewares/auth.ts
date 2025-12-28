@@ -1,0 +1,26 @@
+import { NextFunction, Request, Response } from "express";
+import { auth } from "../lib/auth.js";
+import { fromNodeHeaders } from "better-auth/node";
+
+export const protect =async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const session = await auth.api.getSession({
+            headers: fromNodeHeaders(req.headers)
+        })
+
+
+        //if session is not available or in session user is not available
+        if(!session || !session?.user){
+            return res.status(401).jsonp({message: 'Unauthorized User'})
+        }
+
+        req.userId = session.user.id;
+
+        next();
+    } catch (error: any) {
+        console.log(error);
+        res.status(401).json({message: error.code || error.message})
+        
+    }
+
+}

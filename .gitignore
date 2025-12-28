@@ -1,0 +1,11 @@
+# Global ignores
+node_modules
+.env
+.env.*
+dist
+build
+
+# OS / Editor junk
+.DS_Store
+.vscode
+.idea
